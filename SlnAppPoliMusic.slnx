@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/WebAppPoliMusicV2_ASPX_F2.0/">
+    <Project Path="WebAppPoliMusicV2/WebAppPoliMusicV2.csproj" Id="85c62735-2128-4bec-a6d6-903c4ca50cd7" />
+  </Folder>
+  <Folder Name="/WebAppPoliMusicV4_ASPX_ASMX_F4.8/">
+    <Project Path="WebAppPoliMusicV4_ASPX_ASMX_F4.8/WebServicePoliMusicV4/WebServicePoliMusicV4.csproj" Id="2d248591-beaa-4209-a269-4c0a140900cb" />
+    <Project Path="WebAppPoliMusicV4_ASPX_ASMX_F4.8/WebAppPoliMusicV4/WebAppPoliMusicV4.csproj" Id="e8dd9875-b369-4e61-bb63-3643dac9811a" />
+  </Folder>
+</Solution>

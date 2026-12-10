@@ -1,5 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web.UI;
+using Newtonsoft.Json;
+using WebAppPoliMusicV4.Models;
 
 namespace WebAppPoliMusicV4
 {
@@ -10,6 +16,7 @@ namespace WebAppPoliMusicV4
             if (!IsPostBack)
             {
                 LoadSongs();
+                RegisterAsyncTask(new PageAsyncTask(LoadSongsRestXml));
             }
         }
 
@@ -32,6 +39,29 @@ namespace WebAppPoliMusicV4
             {
                 client.Abort();
                 throw;
+            }
+        }
+
+        // Consume la Web API REST (WebApiPoliMusicRestXMLV4)
+        private async Task LoadSongsRestXml()
+        {
+            try
+            {
+                string apiUrl = ConfigurationManager.AppSettings["ApiSongUrl"];
+                using (HttpClient httpClient = new HttpClient())
+                {
+                    HttpResponseMessage response = await httpClient.GetAsync(apiUrl);
+                    response.EnsureSuccessStatusCode();
+                    string json = await response.Content.ReadAsStringAsync();
+                    List<SongModel> songs = JsonConvert.DeserializeObject<List<SongModel>>(json);
+
+                    gridViewSongRestXml.DataSource = songs;
+                    gridViewSongRestXml.DataBind();
+                }
+            }
+            catch (Exception ex)
+            {
+                lblErrorRest.Text = "Error al consumir la API REST: " + ex.Message;
             }
         }
     }
